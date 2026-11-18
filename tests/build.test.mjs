@@ -76,3 +76,11 @@ test('approved contact information is available on both localized contact pages'
     assert.doesNotMatch(html, /ivotabako\.github\.io|sintelium\.io/);
   }
 });
+
+test('projects has a native localized disclosure and empty state', () => {
+  for (const [locale, label, empty] of [['en', 'Projects', 'No projects yet'], ['es', 'Proyectos', 'Todavía no hay proyectos']]) {    const html = read(locale + '/index.html');
+    assert.ok(html.includes('<details class="projects-menu">'));
+    assert.ok(html.includes('<summary class="nav-link">' + label + '</summary>'));
+    assert.ok(html.includes(empty));
+  }
+});

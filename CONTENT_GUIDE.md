@@ -31,3 +31,7 @@ Every localized field must include both `en` and `es` keys. Validation fails if 
 2. Add the corresponding localized route under the matching locale path.
 3. Ensure title, summary, subservices, and deliverables all include `en` and `es` strings.
 4. Validate the build and review the generated service page.
+
+## Adding a project link
+
+Add entries to `projects.items` in `content/navigation.json`. Each entry has localized `label` and `href` objects with `en` and `es` values. Use full HTTP(S) URLs for external projects, or absolute site paths ending in `/` for internal pages; the configured hosting base path is added automatically. The dropdown displays `projects.emptyLabel` until the first entry is added.

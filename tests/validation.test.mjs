@@ -45,3 +45,16 @@ test('contact links and domain reject executable schemes and attribute delimiter
   content.site.contact.email = 'name"@example.com';
   assert.throws(() => validateRouting(content), /email/);
 });
+
+test('project links require translated text and safe URLs', () => {
+  for (const href of ['javascript:alert(1)', '//example.com/', '/../../outside/', 'https://example.com/"bad']) {
+    const content = fixture();
+    content.navigation.projects.items.push({ label: { en: 'Demo', es: 'Demo' }, href: { en: href, es: href } });
+    assert.throws(() => validateRouting(content), /Project/);
+  }
+  const content = fixture();
+  content.navigation.projects.items.push({ label: { en: 'Demo', es: 'Demo' }, href: { en: 'https://example.com/', es: '/es/' } });
+  assert.doesNotThrow(() => validateRouting(content));
+  delete content.navigation.projects.items[0].label.es;
+  assert.throws(() => validateRouting(content), /Project label/);
+});

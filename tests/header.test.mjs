@@ -14,7 +14,7 @@ function element() {
   };
 }
 function fixture(lang = 'en', absent = false) {
-  const nodes = Object.fromEntries(['.nav-toggle', '.site-nav', '.settings-toggle', '.settings-panel'].map(key => [key, element()]));
+  const nodes = Object.fromEntries(['.nav-toggle', '.site-nav', '.settings-toggle', '.settings-panel', '.projects-menu', '.projects-menu summary'].map(key => [key, element()]));
   const handlers = {};
   const document = {
     documentElement: { lang }, querySelector: key => absent ? null : nodes[key],
@@ -73,4 +73,24 @@ test('breakpoint changes reset open panels and optional controls may be absent',
     assert.equal(nodes[selector].attrs['aria-expanded'], 'false');
   }
   assert.doesNotThrow(() => fixture('en', true).viewport.change());
+});
+
+test('projects dismisses on Escape, outside click, settings and breakpoint changes', () => {
+  const { nodes, handlers, viewport } = fixture();
+  const projects = nodes['.projects-menu'];
+  projects.open = true;
+  handlers.keydown({ key: 'Escape' });
+  assert.equal(projects.open, false);
+  assert.equal(nodes['.projects-menu summary'].focused, true);
+  projects.open = true;
+  handlers.click({ target: projects });
+  assert.equal(projects.open, true);
+  handlers.click({ target: {} });
+  assert.equal(projects.open, false);
+  projects.open = true;
+  nodes['.settings-toggle'].handlers.click();
+  assert.equal(projects.open, false);
+  projects.open = true;
+  viewport.change();
+  assert.equal(projects.open, false);
 });

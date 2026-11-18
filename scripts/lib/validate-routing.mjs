@@ -37,6 +37,20 @@ export function validateRouting({ site, pages, servicesData, navigation }) {
   for (const item of navigation.primary) {
     if (!ids.has(item.routeId)) throw new Error('Unknown navigation route: ' + item.routeId);
   }
+  const projects = navigation.projects;
+  if (!projects || !Array.isArray(projects.items)) throw new Error('navigation.projects.items must be an array');
+  for (const field of ['label', 'emptyLabel']) {
+    if (!LOCALES.every(locale => typeof projects[field]?.[locale] === 'string' && projects[field][locale].trim())) throw new Error('navigation.projects.' + field + ' requires en/es text');
+  }
+  for (const item of projects.items) {
+    for (const locale of LOCALES) {
+      if (typeof item.label?.[locale] !== 'string' || !item.label[locale].trim()) throw new Error('Project label requires en/es text');
+      const href = item.href?.[locale];
+      if (typeof href !== 'string') throw new Error('Project href requires en/es URLs');
+      if (href.startsWith('/')) validPath(href, 'Project href');
+      else if (!/^https?:\/\/[^\s<>"']+$/.test(href) || !new URL(href).hostname) throw new Error('Project href must be an HTTP(S) URL or clean absolute path');
+    }
+  }
   for (const category of servicesData.categories) {
     for (const id of category.relatedCategoryIds ?? []) {
       if (!servicesData.categories.some(item => item.id === id)) throw new Error('Unknown related category: ' + id);

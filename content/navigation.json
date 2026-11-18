@@ -47,5 +47,16 @@
       "es": "Contacta con nosotros"
     },
     "action": "email"
+  },
+  "projects": {
+    "label": {
+      "en": "Projects",
+      "es": "Proyectos"
+    },
+    "emptyLabel": {
+      "en": "No projects yet",
+      "es": "Todavía no hay proyectos"
+    },
+    "items": []
   }
 }

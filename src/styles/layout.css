@@ -43,6 +43,33 @@
   font-weight: 500;
 }
 
+.projects-menu { position: relative; }
+.projects-menu summary { cursor: pointer; padding-block: .65rem; }
+.projects-menu summary:focus-visible, .projects-submenu a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+.projects-submenu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 13rem;
+  max-width: min(22rem, calc(100vw - 2.5rem));
+  margin: .5rem 0 0;
+  padding: .5rem;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.projects-submenu a, .projects-empty { display: block; padding: .65rem; font-size: .88rem; }
+.projects-empty { color: var(--color-graphite-700); }
+.projects-submenu a:hover { background: var(--color-surface-alt); }
+@media (max-width: 760px) {
+  .projects-submenu { position: static; max-width: none; margin: 0 0 .5rem; box-shadow: none; }
+}
+
 .nav-actions {
   display: flex;
   align-items: center;

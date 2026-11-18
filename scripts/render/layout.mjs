@@ -40,6 +40,15 @@ function buildNav(locale, pageId = 'home') {
         </a>
         <nav id="site-nav" class="site-nav" aria-label="${locale === 'en' ? 'Main navigation' : 'Navegación principal'}">
           ${navLinks}
+          <details class="projects-menu">
+            <summary class="nav-link">${localeHtml(navigation.projects.label, locale)}</summary>
+            <ul class="projects-submenu">
+              ${navigation.projects.items.length ? navigation.projects.items.map(item => {
+                const href = localeText(item.href, locale);
+                return `<li><a href="${escapeHtml(href.startsWith('/') ? toProjectUrl(href) : href)}">${localeHtml(item.label, locale)}</a></li>`;
+              }).join('') : `<li class="projects-empty">${localeHtml(navigation.projects.emptyLabel, locale)}</li>`}
+            </ul>
+          </details>
         </nav>
         <div class="nav-actions">
           <button class="settings-toggle" type="button" aria-expanded="false" aria-controls="header-settings" aria-label="${locale === 'en' ? 'Settings' : 'Ajustes'}"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="round" d="M9.168 5.163 A7.4 7.4 0 0 1 10.335 4.790 L10.350 2.644 L13.650 2.644 L13.665 4.790 A7.4 7.4 0 0 1 14.832 5.163 A7.4 7.4 0 0 1 15.921 5.724 L17.449 4.218 L19.782 6.551 L18.276 8.079 A7.4 7.4 0 0 1 18.837 9.168 A7.4 7.4 0 0 1 19.210 10.335 L21.356 10.350 L21.356 13.650 L19.210 13.665 A7.4 7.4 0 0 1 18.837 14.832 A7.4 7.4 0 0 1 18.276 15.921 L19.782 17.449 L17.449 19.782 L15.921 18.276 A7.4 7.4 0 0 1 14.832 18.837 A7.4 7.4 0 0 1 13.665 19.210 L13.650 21.356 L10.350 21.356 L10.335 19.210 A7.4 7.4 0 0 1 9.168 18.837 A7.4 7.4 0 0 1 8.079 18.276 L6.551 19.782 L4.218 17.449 L5.724 15.921 A7.4 7.4 0 0 1 5.163 14.832 A7.4 7.4 0 0 1 4.790 13.665 L2.644 13.650 L2.644 10.350 L4.790 10.335 A7.4 7.4 0 0 1 5.163 9.168 A7.4 7.4 0 0 1 5.724 8.079 L4.218 6.551 L6.551 4.218 L8.079 5.724 A7.4 7.4 0 0 1 9.168 5.163 Z"/><circle cx="12" cy="12" r="3"/></svg></button>
