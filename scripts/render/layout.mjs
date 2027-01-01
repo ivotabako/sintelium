@@ -45,7 +45,10 @@ function buildNav(locale, pageId = 'home') {
             <ul class="projects-submenu">
               ${navigation.projects.items.length ? navigation.projects.items.map(item => {
                 const href = localeText(item.href, locale);
-                return `<li><a href="${escapeHtml(href.startsWith('/') ? toProjectUrl(href) : href)}">${localeHtml(item.label, locale)}</a></li>`;
+                const label = localeHtml(item.label, locale);
+                const description = item.description ? `<span class="project-description">${localeHtml(item.description, locale)}</span>` : '';
+                const repository = item.repository ? `<a href="${escapeHtml(localeText(item.repository.href, locale))}">${localeHtml(item.repository.label, locale)}</a>` : '';
+                return `<li><a href="${escapeHtml(href.startsWith('/') ? toProjectUrl(href) : href)}">${description ? `<strong>${label}</strong>${description}` : label}</a>${repository}</li>`;
               }).join('') : `<li class="projects-empty">${localeHtml(navigation.projects.emptyLabel, locale)}</li>`}
             </ul>
           </details>

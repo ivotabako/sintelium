@@ -73,14 +73,21 @@ test('approved contact information is available on both localized contact pages'
     assert.ok(html.includes('>info@sintelium.eu</a>'));
     assert.doesNotMatch(html, /Contact details will be available soon|Los datos de contacto estar/);
     assert.ok(html.includes('https://sintelium.eu/'));
-    assert.doesNotMatch(html, /ivotabako\.github\.io|sintelium\.io/);
+    assert.doesNotMatch(html.replaceAll('https://ivotabako.github.io/watch-later/', ''), /ivotabako\.github\.io|sintelium\.io/);
   }
 });
 
-test('projects has a native localized disclosure and empty state', () => {
-  for (const [locale, label, empty] of [['en', 'Projects', 'No projects yet'], ['es', 'Proyectos', 'Todavía no hay proyectos']]) {    const html = read(locale + '/index.html');
+test('projects has a native localized disclosure with Watch Later and its source', () => {
+  for (const [locale, label, empty, description, source] of [
+    ['en', 'Projects', 'No projects yet', 'A lightweight app to save YouTube videos, favorite channels and web links for later, with lists stored locally.', 'Watch Later on GitHub'],
+    ['es', 'Proyectos', 'Todavía no hay proyectos', 'Una aplicación ligera para guardar vídeos de YouTube, canales favoritos y enlaces web para más tarde, con listas almacenadas localmente.', 'Watch Later en GitHub']
+  ]) {
+    const html = read(locale + '/index.html');
     assert.ok(html.includes('<details class="projects-menu">'));
     assert.ok(html.includes('<summary class="nav-link">' + label + '</summary>'));
-    assert.ok(html.includes(empty));
+    assert.ok(html.includes('<a href="https://ivotabako.github.io/watch-later/"><strong>Watch Later</strong>'));
+    assert.ok(html.includes(description));
+    assert.ok(html.includes('<a href="https://github.com/ivotabako/watch-later">' + source + '</a>'));
+    assert.ok(!html.includes(empty));
   }
 });
