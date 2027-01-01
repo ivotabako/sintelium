@@ -57,6 +57,31 @@
       "en": "No projects yet",
       "es": "Todavía no hay proyectos"
     },
-    "items": []
+    "items": [
+      {
+        "label": {
+          "en": "Watch Later",
+          "es": "Watch Later"
+        },
+        "href": {
+          "en": "https://ivotabako.github.io/watch-later/",
+          "es": "https://ivotabako.github.io/watch-later/"
+        },
+        "description": {
+          "en": "A lightweight app to save YouTube videos, favorite channels and web links for later, with lists stored locally.",
+          "es": "Una aplicación ligera para guardar vídeos de YouTube, canales favoritos y enlaces web para más tarde, con listas almacenadas localmente."
+        },
+        "repository": {
+          "label": {
+            "en": "Watch Later on GitHub",
+            "es": "Watch Later en GitHub"
+          },
+          "href": {
+            "en": "https://github.com/ivotabako/watch-later",
+            "es": "https://github.com/ivotabako/watch-later"
+          }
+        }
+      }
+    ]
   }
 }

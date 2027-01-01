@@ -45,6 +45,12 @@ export function validateRouting({ site, pages, servicesData, navigation }) {
   for (const item of projects.items) {
     for (const locale of LOCALES) {
       if (typeof item.label?.[locale] !== 'string' || !item.label[locale].trim()) throw new Error('Project label requires en/es text');
+      if (item.description !== undefined && (typeof item.description?.[locale] !== 'string' || !item.description[locale].trim())) throw new Error('Project description requires en/es text');
+      if (item.repository !== undefined) {
+        if (typeof item.repository?.label?.[locale] !== 'string' || !item.repository.label[locale].trim()) throw new Error('Project repository label requires en/es text');
+        const repositoryHref = item.repository.href?.[locale];
+        if (typeof repositoryHref !== 'string' || !/^https?:\/\/[^\s<>"']+$/.test(repositoryHref) || !new URL(repositoryHref).hostname) throw new Error('Project repository href must be an HTTP(S) URL');
+      }
       const href = item.href?.[locale];
       if (typeof href !== 'string') throw new Error('Project href requires en/es URLs');
       if (href.startsWith('/')) validPath(href, 'Project href');

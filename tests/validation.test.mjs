@@ -55,6 +55,25 @@ test('project links require translated text and safe URLs', () => {
   const content = fixture();
   content.navigation.projects.items.push({ label: { en: 'Demo', es: 'Demo' }, href: { en: 'https://example.com/', es: '/es/' } });
   assert.doesNotThrow(() => validateRouting(content));
-  delete content.navigation.projects.items[0].label.es;
+  delete content.navigation.projects.items.at(-1).label.es;
   assert.throws(() => validateRouting(content), /Project label/);
+});
+
+test('optional project descriptions and repository links must be localized and safe', () => {
+  const valid = { label: { en: 'Demo', es: 'Demo' }, href: { en: 'https://example.com/', es: 'https://example.com/' }, description: { en: 'Description', es: 'Descripción' }, repository: { label: { en: 'Source', es: 'Código' }, href: { en: 'https://example.com/source', es: 'https://example.com/source' } } };
+  const content = fixture();
+  content.navigation.projects.items = [valid];
+  assert.doesNotThrow(() => validateRouting(content));
+  for (const mutate of [
+    item => delete item.description.es,
+    item => delete item.repository.label.es,
+    item => delete item.repository.href.es,
+    item => { item.repository.href.en = 'javascript:alert(1)'; },
+    item => { item.repository.href.en = 'https://example.com/"bad'; }
+  ]) {
+    const item = structuredClone(valid);
+    mutate(item);
+    content.navigation.projects.items = [item];
+    assert.throws(() => validateRouting(content), /Project/);
+  }
 });
